@@ -56,7 +56,29 @@ func main() {
 }
 
 func printSomething(value any) { // can alternately be written as value interface{} . both work.
-	fmt.Println(value)
+
+	// special kind of swtich to handle "any" type for conditionals:
+
+	switch value.(type) {
+	case int:
+		fmt.Println("integer", value)
+	case string:
+		fmt.Println("String", value)
+	default:
+		// ....
+	}
+
+	// if there's no default and u call it on some undefined type, then nothing will hpn
+
+}
+
+// extracting type info from values
+
+func extractType(value any) {
+	typedVal, ok := value.(int) // this returns the value and ok ( boolean )
+	if ok {
+		typedVal = typedVal + 1
+	}
 }
 
 func outputData(data outputtable) error {

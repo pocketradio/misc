@@ -1,0 +1,41 @@
+slice -> WINDOW into an array. it works on the original itself, doesn't create a copy unlike other languages via direct slicing. 
+You can however create copies using copy().
+
+
+length and capacity : len and cap fns
+
+length -> no. of items in a slice or array. 
+capacity -> bit more complicated:
+
+consider :
+prices = [10,20,30,40] => original array. 
+
+featuredPrices = prices[1:] => [20,30,40] 
+this is a slice on the prices array. it has length 3
+
+highlightedPrices = featuredPrices[:1] => [20] 
+this is another slice that still refers to the same underlying array
+
+Now, len of highlightedPrices will be = 1 , but capacity will be 3. 
+
+
+// MOST IMPORTANT 
+This is because the slice starts at index 1 of the original array, and the original array has 4 elements. So it can grow 3 positions to the right. 
+* Capacity = size_of_underlying_array − start_index_of_slice
+
+
+highlightedPrices selected only the first element. So, theoretically, we COULD select more items towards the right. 
+ie. we could still select 30 and 40. so 2 there. plus the existing 20. => hence capacity = 3
+
+
+Now, doing highlightedPrices = highlightedPrices[:3] 
+would make len of highlightedPrices = 3 and capacity 3. 
+
+Because highlightedPrices still starts at index 1 of the original array, it can grow to the right till the end of that array.
+So reslicing with [:3] gives [20,30,40].
+
+Now the length becomes 3 and capacity remains 3, since we have resliced up to the slice’s capacity limit.
+
+
+Note : you can always select more towards the END of an array, ie towards the right. but not towards the left. that's why 10 wasnt included here from the prices array.
+

@@ -1,0 +1,15 @@
+Spread operator to unpack arrays. 
+
+
+
+consider an array containing 4 floats and another array, also containing 4 floats. 
+if we had to merge the two: 
+
+arraynew = append(oldprices, newprices)
+
+However this would be an error. because oldprices has inputs of type FLOAT. and newprices is an ARRAY of floats.
+
+
+So using the spread operator after newprices would unpack it. ie. 
+
+- arraynew = append( oldprices, newprices... ) -> this will work. 

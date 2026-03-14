@@ -132,3 +132,40 @@ func getUserInput(prompt string) string {
 
 	return text
 }
+
+// GENERICS
+
+func add[T int | float64 | string](a, b T) T {
+	return a + b
+}
+
+/*
+
+What a generic does is it tells Go that the type of a and b will be defined at compiletime.
+ie. when the add function is called.
+
+So, if add( 1, 2 ) is called, then Go infers the type of a and b from that.
+ie -> a and b are both integers.
+
+the T in the bracket says that it can accept types int , float64 or string here.
+because addition can only be performed on those.
+
+But the exact types are inferred by go at compile time.
+
+Also a,b T and T return type because it's saying -> use the same concrete type (T)
+hence , type consistency and safety.
+
+
+PS.
+
+func add(a int|string|float64, b int|string|float64)
+this is invalid. Go is statically tyed. every var must have ONE concrete type at compiletime. that is why generics help.
+
+Also,
+
+func add(a, b interface{}) interface{}
+this is useless. if u did a+b it'd fuck up because u cant add 2 structs ( since interface {} = "any")
+
+Again calls for generics here.
+
+*/

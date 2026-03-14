@@ -13,6 +13,22 @@ type Saver interface {
 	Save() error
 }
 
+// type displayer interface {
+// 	Display()
+// }
+
+// One way is to combine these two :
+// type outputtable interface{
+// 	Save()
+// 	Display()
+// }
+
+// But , better still : keep save as is through Saver and add display alone.
+type outputtable interface {
+	Saver
+	Display() // you could also have displayer instead.
+}
+
 func main() {
 	title, content := getNoteData()
 
@@ -24,32 +40,47 @@ func main() {
 		return
 	}
 
-	todo.Display()
-	err = todo.Save()
+	err = saveData(todo)
 
 	if err != nil {
 		fmt.Println("saving the todo failed")
+		return
 	}
 
 	userNote, err := note.New(title, content)
-
 	if err != nil {
 		fmt.Println(err)
 	}
 
-	userNote.Display()
-	err = userNote.Save()
+	outputData(userNote) // no need of err = ...since prog will end after this anyway
+}
+
+func printSomething(value any) { // can alternately be written as value interface{} . both work.
+	fmt.Println(value)
+}
+
+func outputData(data outputtable) error {
+	data.Display()
+	return saveData(data)
+}
+
+// basically we guarantee whatever data will be, it will be of some type that adheres to the saver interface contract
+// u can pass whatever the fuck u want here except that a "valid" value must have a save method which takes no argument and returns an error.
+// and todo and note both have a save method defined on the struct
+// so both have the Save() method , and hence correctly impl this interface.
+
+func saveData(data Saver) error {
+
+	// so now we can safely call the Save method on data
+	err := data.Save()
 
 	if err != nil {
 		fmt.Println("\n\nsAVING the note failed")
-		return
+		return err
 	}
 
 	fmt.Println("\n\nSaving the note succeeded.")
-}
-
-func getTodoData() string {
-	return getUserInput("Todo text: ")
+	return nil
 }
 
 func getNoteData() (string, string) {

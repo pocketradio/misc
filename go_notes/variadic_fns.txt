@@ -1,0 +1,32 @@
+Variadic Functions in Go
+
+A variadic function accepts any number of arguments of the same type.
+
+Syntax:
+...type
+
+Example: SumUp function
+
+func SumUp(nums ...int) int {
+	sum := 0
+	for _, n := range nums {
+		sum += n
+	}
+	return sum
+}
+
+Usage:
+
+a := SumUp(1, 2, 3, 4)   // 10
+b := SumUp(5, 6)         // 11
+c := SumUp()             // 0
+
+Passing a slice:
+
+arr := []int{10, 20, 30}
+res := SumUp(arr...)   // expands slice into arguments
+
+Key points:
+- Inside the function, nums is treated as a slice
+- Only the last parameter can be variadic
+- Avoids forcing the caller to manually create a slice
